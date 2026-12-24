@@ -1,4 +1,4 @@
-import sys
+import os, sys
 
 def hungarian_min_cost(a, n):
     # O(n^3) Hungarian algorithm, 1-indexed potentials (emaxx style).
@@ -50,7 +50,11 @@ def hungarian_min_cost(a, n):
     return total
 
 def main():
-    data = list(map(int, sys.stdin.buffer.read().split()))
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    name = next((fn for fn in sorted(os.listdir(in_dir)) if fn.endswith(".in")), None)
+    if name is None: return
+    data = list(map(int, open(os.path.join(in_dir, name), "rb").read().split()))
     if not data:
         return
     t = data[0]
@@ -66,7 +70,8 @@ def main():
         for _ in range(n):
             a.append(data[idx:idx + n]); idx += n
         out.append(str(hungarian_min_cost(a, n)))
-    sys.stdout.write('\n'.join(out) + '\n')
+    os.makedirs(out_dir, exist_ok=True)
+    open(os.path.join(out_dir, name[:-3] + ".out"), "w").write('\n'.join(out) + '\n')
 
 if __name__ == '__main__':
     main()
