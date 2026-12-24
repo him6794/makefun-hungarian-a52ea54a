@@ -29,6 +29,7 @@ def hungarian_min_cost(a, n):
                     if minv[j] < delta:
                         delta = minv[j]
                         j1 = j
+            # Shift potentials so the minimum reduced cost becomes zero.
             for j in range(n + 1):
                 if used[j]:
                     u[p[j]] += delta
