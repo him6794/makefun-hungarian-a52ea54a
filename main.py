@@ -175,7 +175,7 @@ def solve_one(a, n):
     if p != -1 and _is_product(a, n, p, q):
         return _product_total(a, n, p, q)
 
-    row_min = [min(row) for row in a]
+    row_min = list(map(min, a))
     col_min = [INF] * n
     for i, row in enumerate(a):
         rm = row_min[i]
