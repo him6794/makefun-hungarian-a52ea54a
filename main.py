@@ -2,7 +2,6 @@ import os, sys
 
 def hungarian_min_cost(a, n):
     # O(n^3) Hungarian algorithm, 1-indexed potentials (emaxx style).
-    # a is a list of n rows, each a list of n ints (0-indexed rows/cols).
     INF = float('inf')
     u = [0] * (n + 1)
     v = [0] * (n + 1)
@@ -13,29 +12,32 @@ def hungarian_min_cost(a, n):
         j0 = 0
         minv = [INF] * (n + 1)
         used = [False] * (n + 1)
+        unused = list(range(1, n + 1))
+        used_cols = []
         while True:
             used[j0] = True
+            used_cols.append(j0)
+            if j0:
+                unused.remove(j0)
             i0 = p[j0]
             row = a[i0 - 1]
             delta = INF
             j1 = 0
             ui0 = u[i0]
-            for j in range(1, n + 1):
-                if not used[j]:
-                    cur = row[j - 1] - ui0 - v[j]
-                    if cur < minv[j]:
-                        minv[j] = cur
-                        way[j] = j0
-                    if minv[j] < delta:
-                        delta = minv[j]
-                        j1 = j
-            # Shift potentials so the minimum reduced cost becomes zero.
-            for j in range(n + 1):
-                if used[j]:
-                    u[p[j]] += delta
-                    v[j] -= delta
-                else:
-                    minv[j] -= delta
+            _v = v; _way = way; _minv = minv
+            for j in unused:
+                cur = row[j - 1] - ui0 - _v[j]
+                if cur < _minv[j]:
+                    _minv[j] = cur
+                    _way[j] = j0
+                if _minv[j] < delta:
+                    delta = _minv[j]
+                    j1 = j
+            for j in used_cols:
+                u[p[j]] += delta
+                _v[j] -= delta
+            for j in unused:
+                _minv[j] -= delta
             j0 = j1
             if p[j0] == 0:
                 break
