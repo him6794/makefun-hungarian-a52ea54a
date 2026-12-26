@@ -86,14 +86,14 @@ def _try_zero_perfect(red, n):
         return True
 
     # Augmenting-path DFS for the rows greedy left unmatched.
-    def dfs(i, seen):
+    def dfs(i, seen, _mr=match_row, _mc=match_col):
         row = red[i]
         for j in range(n):
             if row[j] == 0 and not seen[j]:
                 seen[j] = True
-                if match_row[j] == -1 or dfs(match_row[j], seen):
-                    match_row[j] = i
-                    match_col[i] = j
+                if _mr[j] == -1 or dfs(_mr[j], seen):
+                    _mr[j] = i
+                    _mc[i] = j
                     return True
         return False
 
