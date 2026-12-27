@@ -123,29 +123,31 @@ def _hungarian(a, n, row_min, col_min):
         j0 = 0
         minv = [INF] * (n + 1)
         used = bytearray(n + 1)
+        used_list = []
+        unused_list = list(range(1, n + 1))
         while p[j0] != 0:
             used[j0] = 1
+            used_list.append(j0)
             i0 = p[j0]
             ai = a[i0 - 1]
             ui0 = u[i0]
             delta = INF
             j1 = -1
-            for j in range(1, n + 1):
-                if not used[j]:
-                    cur = ai[j - 1] - ui0 - v[j]
-                    if cur < minv[j]:
-                        minv[j] = cur
-                        way[j] = j0
-                    if minv[j] < delta:
-                        delta = minv[j]
-                        j1 = j
+            for j in unused_list:
+                cur = ai[j - 1] - ui0 - v[j]
+                if cur < minv[j]:
+                    minv[j] = cur
+                    way[j] = j0
+                if minv[j] < delta:
+                    delta = minv[j]
+                    j1 = j
             if delta != 0:
-                for j in range(n + 1):
-                    if used[j]:
-                        u[p[j]] += delta
-                        v[j] -= delta
-                    else:
-                        minv[j] -= delta
+                for j in used_list:
+                    u[p[j]] += delta
+                    v[j] -= delta
+                for j in unused_list:
+                    minv[j] -= delta
+            unused_list.remove(j1)
             j0 = j1
         # Augment along the path recorded in `way`.
         while j0:
