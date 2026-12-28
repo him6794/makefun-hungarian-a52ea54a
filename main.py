@@ -142,11 +142,12 @@ def _hungarian(a, n, row_min, col_min):
                     delta = minv[j]
                     j1 = j
             if delta != 0:
+                _mv = minv; _vv = v; _uu = u; _pp = p
                 for j in used_list:
-                    u[p[j]] += delta
-                    v[j] -= delta
+                    _uu[_pp[j]] += delta
+                    _vv[j] -= delta
                 for j in unused_list:
-                    minv[j] -= delta
+                    _mv[j] -= delta
             unused_list.remove(j1)
             j0 = j1
         # Augment along the path recorded in `way`.
