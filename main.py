@@ -138,7 +138,10 @@ def _hungarian(a, n, row_min, col_min):
                 if cur < minv[j]:
                     minv[j] = cur
                     way[j] = j0
-                if minv[j] < delta:
+                    if cur < delta:
+                        delta = cur
+                        j1 = j
+                elif minv[j] < delta:
                     delta = minv[j]
                     j1 = j
             if delta != 0:
